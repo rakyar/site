@@ -30,10 +30,10 @@ var ISLER = [
       metin: { tr: ["Sincaplar tek bir şeker küpünü köye çevirir. Üretir, yük taşır, yeni iş yerleri açarlar. Onlara ad verir, ekipleri kurar, kimin nerede çalışacağına sen karar verirsin."], en: ["Squirrels turn one sugar cube into a village. They produce, haul loads and open new workshops. You name them, put crews together and decide who works where."] },
       kunye: { tr: [["Tür", "Köy kurma oyunu"], ["Durum", "Geliştiriliyor"]], en: [["Type", "Village-building game"], ["Status", "In development"]] },
       kare: "te", kareNot: { tr: "Konsept filminden dört kare. Oyun içi görüntü değil.", en: "Four frames from the concept film. Not in-game footage." } } },
-  { id: "atolye", ad: { tr: "Atölye", en: "Workshop" }, tur: { tr: "Üç prototip · Sınanıyor", en: "Three prototypes · In testing" }, soz: { tr: "Kanal kaz. İkinci sinyali dinle. Handa takas yap.", en: "Dig a channel. Listen for a second signal. Trade at the inn." }, git: { tr: "Üçüne bak", en: "See all three" },
-    ayr: { tur: { tr: "Üç prototip", en: "Three prototypes" },
-      liste: { tr: [["Dereyi Aç", "Çakılı kaz, kanalı aç, suyu kayık geçene kadar yürüt."], ["İkinci Sinyal", "Deniz dibini dedektörle tara. Tenekeyi kaldır, bir daha dinle. Altında ikinci bir sinyal olabilir."], ["Emanet Hanı", "İnsanların unutmadığı bir handa eşya alıp sat. İlk gün yaptığın iyilik günler sonra kapıdan geri girer."]], en: [["Dereyi Aç", "Dig a channel through the gravel and lead the water until the boat can pass."], ["İkinci Sinyal", "Sweep the seabed with a detector. Lift the tin can and listen again. There may be a second signal underneath."], ["Emanet Hanı", "Trade objects at an inn where people remember. The favour you did on day one walks back in through the door days later."]] },
-      dip: { tr: "Çalışma adları. Hâlâ sınadığımız erken prototipler; hiçbiri duyurulmuş bir ürün değil.", en: "Working titles. Early prototypes we are still testing; none of them is an announced product." } } },
+  { id: "atolye", ad: { tr: "Atölye", en: "Workshop" }, tur: { tr: "Yakında", en: "Coming soon" }, soz: { tr: "Kanal kaz. İkinci sinyali dinle. Handa takas yap.", en: "Dig a channel. Listen for a second signal. Trade at the inn." }, git: { tr: "Göz at", en: "Take a peek" },
+    ayr: { tur: { tr: "Tezgâhta", en: "On the workbench" },
+      liste: { tr: [["Su", "Çakıl, kürek ve yukarıda bekleyen bir kayık."], ["Sinyal", "Deniz dibinde bir şey uğulduyor. Bir daha dinle."], ["Kapı", "İnsanların ne yaptığını hatırladığı bir yer."]], en: [["Water", "Gravel, a shovel, and a boat waiting upstream."], ["Signal", "Something hums under the seabed. Listen again."], ["Door", "A place where people remember what you did."]] },
+      dip: { tr: "Yakında. Hiçbiri henüz duyurulmuş bir ürün değil.", en: "Coming soon. None of it is an announced product yet." } } },
   { id: "iletisim", ad: { tr: "İletişim", en: "Contact" }, tur: { tr: "Kumun üstünde gezin", en: "Move across the sand" }, soz: { tr: "Kumda iz bırak.", en: "Leave a mark in the sand." }, git: null }
 ];
 var METIN = {
@@ -758,7 +758,7 @@ var NOT = (function () {
     /* Tiny Empire: ada, sincap, dökülen şeker */
     [{ p: [-.14, 1.4, -.12], t: { tr: "İlk kule", en: "The first tower" }, o: [-5, -4] }, { p: [.144, 1.27, .263], t: { tr: "Sincap", en: "The squirrel" }, o: [3, -8] }, { p: [.52, .08, 0], t: { tr: "Kuma dökülen şeker", en: "Sugar falling to the sand" }, o: [-4, 5] }],
     /* Atölye: her akıntı bir prototip; notlar akıntının pembe boncuğuna ve ucuna düşer */
-    [{ p: [.08, .7, .22], t: { tr: "01 · Dereyi Aç", en: "01 · Dereyi Aç" }, o: [-7, 5] }, { p: [.07, 1.09, -.16], t: { tr: "02 · İkinci Sinyal", en: "02 · İkinci Sinyal" }, o: [-6, -3] }, { p: [.27, .66, .08], t: { tr: "03 · Emanet Hanı", en: "03 · Emanet Hanı" }, o: [7, 6] }],
+    [{ p: [.08, .7, .22], t: { tr: "01 · Su", en: "01 · Water" }, o: [-7, 5] }, { p: [.07, 1.09, -.16], t: { tr: "02 · Sinyal", en: "02 · Signal" }, o: [-6, -3] }, { p: [.27, .66, .08], t: { tr: "03 · Kapı", en: "03 · Door" }, o: [7, 6] }],
     []
   ];
 })();
