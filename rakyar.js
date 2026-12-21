@@ -213,14 +213,14 @@ function heykelAtolye(n) {
   for (i = 0; i < k[1]; i++) { x = (rnd() * 2 - 1) * .33; Y.ek(x0 + x, .095, .10 * Math.sin(x * 8) + (rnd() - .5) * .085, 0, 1, 0, 1, .012); }
   kutu(Y, k[2], x0 - .33, x0 + .33, 0, .12, -.24, .24, 0, .012, rnd, false);
   for (i = 0; i < k[3]; i++) { a = rnd() * TAU; th = Math.acos(rnd()); x = .1; Y.ek(x0 + x + Math.cos(a) * Math.sin(th) * .062, .128 - Math.cos(th) * .03, .10 * Math.sin(x * 8) + Math.sin(a) * Math.sin(th) * .024, Math.cos(a) * Math.sin(th), -Math.cos(th), Math.sin(a) * Math.sin(th), 0, .01); }
-  /* İkinci Sinyal */
+  /* ikinci halka */
   k = pay(pn[1], [.08, .14, .22, .28, .05, .09, .14]);
   var U = [1, 0, 0], W1 = [0, .5, .866], c1 = [0, .52, 0], c2 = [.22, .17, .10], W2 = [0, .26, .966];
   kure(Y, k[0], c1[0], c1[1], c1[2], .05, 0, .012);
   cember(Y, k[1], c1, .14, U, W1, 0, .012, rnd); cember(Y, k[2], c1, .24, U, W1, 0, .012, rnd); cember(Y, k[3], c1, .34, U, W1, 0, .012, rnd);
   kure(Y, k[4], c2[0], c2[1], c2[2], .03, 1, .011);
   cember(Y, k[5], c2, .07, U, W2, 1, .011, rnd); cember(Y, k[6], c2, .125, U, W2, 1, .011, rnd);
-  /* Emanet Hanı */
+  /* üçüncü halka */
   x0 = .66; k = pay(pn[2], [.21, .21, .40, .09, .09]);
   kutu(Y, k[0], x0 - .22, x0 - .13, 0, .36, -.07, .07, 0, .012, rnd, false); kutu(Y, k[1], x0 + .13, x0 + .22, 0, .36, -.07, .07, 0, .012, rnd, false);
   for (i = 0; i < k[2]; i++) {
