@@ -207,7 +207,7 @@ function heykelKup(n) {
 /* Atölye: yan yana üç küçük iş. Çakılın içinden açılan kanal, ikinci sinyal, içinde emanet duran han kemeri. */
 function heykelAtolye(n) {
   var Y = new Yapi(n), rnd = rasgele(31), pn = pay(n, [1, 1, 1]), k, i, c, x, z, cz, x0, a, r, th, ro;
-  /* Dereyi Aç */
+  /* ilk halka */
   x0 = -.66; k = pay(pn[0], [.47, .24, .22, .07]);
   for (c = 0, i = 1; c < k[0]; i++) { x = (halton(i, 2) * 2 - 1) * .33; z = (halton(i, 3) * 2 - 1) * .24; cz = .10 * Math.sin(x * 8); if (Math.abs(z - cz) < .062) continue; r = rnd(); Y.ek(x0 + x, .13 + r * r * .014, z, (rnd() - .5) * .9, 1, (rnd() - .5) * .9, 0, .017 + r * r * .024); c++; }
   for (i = 0; i < k[1]; i++) { x = (rnd() * 2 - 1) * .33; Y.ek(x0 + x, .095, .10 * Math.sin(x * 8) + (rnd() - .5) * .085, 0, 1, 0, 1, .012); }
