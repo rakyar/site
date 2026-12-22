@@ -22,12 +22,12 @@ var ISLER = [
       metin: { tr: ["Rakyar oyun ve uygulama yapar. Şimdilik iki iş var: iOS ve Android için sürüş günlüğü CAV ve sincapların şeker küpü taşıyarak köy kurduğu oyun Tiny Empire."], en: ["Rakyar makes games and apps. Right now: CAV, a drive log for iOS and Android, and Tiny Empire, a village game where squirrels haul sugar cubes."] } } },
   { id: "cav", ad: { tr: "CAV", en: "CAV" }, tur: { tr: "Uygulama · iOS ve Android · Geliştiriliyor", en: "App · iOS and Android · In development" }, soz: { tr: "Her sürüş bir çizgi bırakır. CAV onu saklar.", en: "Every drive leaves a line. CAV keeps it." }, git: { tr: "İncele", en: "Read more" },
     ayr: { tur: { tr: "Uygulama", en: "App" },
-      metin: { tr: ["CAV bir sürüş günlüğü. İzin verdiğinde rotayı telefonunda kaydeder, sonra her sürüşü haritada ya da listede kendi sürüş istatistiklerinle gösterir."], en: ["CAV is a drive log. With your permission it records the route on your phone, then shows each drive on a map or in a list with your own driving statistics."] },
+      metin: { tr: ["CAV bir sürüş günlüğü. İzin verdiğinde rotayı telefonunda kaydeder, sonra her sürüşü haritada ya da listede kendi sürüş istatistiklerinle gösterir. Arkadaşlar ve canlı konum hazırlanıyor."], en: ["CAV is a drive log. With your permission it records the route on your phone, then shows each drive on a map or in a list with your own driving statistics. Friends and live location are in the works."] },
       kunye: { tr: [["Tür", "Sürüş günlüğü"], ["Platform", "iOS, Android"], ["Durum", "Geliştiriliyor"]], en: [["Type", "Drive log"], ["Platform", "iOS, Android"], ["Status", "In development"]] },
       kare: "cav", kareNot: { tr: "Konsept filminden dört kare. Uygulama ekranı değil.", en: "Four frames from the concept film. Not app screens." } } },
   { id: "tiny-empire", ad: { tr: "Tiny Empire", en: "Tiny Empire" }, tur: { tr: "Oyun · Geliştiriliyor", en: "Game · In development" }, soz: { tr: "Her şey bir şeker küpüyle başlar.", en: "It starts with a sugar cube." }, git: { tr: "İncele", en: "Read more" },
     ayr: { tur: { tr: "Oyun", en: "Game" },
-      metin: { tr: ["Sincaplar tek bir şeker küpünü köye çevirir. Üretir, yük taşır, yeni iş yerleri açarlar. Onlara ad verir, ekipleri kurar, kimin nerede çalışacağına sen karar verirsin."], en: ["Squirrels turn one sugar cube into a village. They produce, haul loads and open new workshops. You name them, put crews together and decide who works where."] },
+      metin: { tr: ["Sincaplar tek bir şeker küpünü köye çevirir. Üretir, yük taşır, yeni iş yerleri açarlar. Onlara ad verir, ekipleri kurar, kimin nerede çalışacağına sen karar verirsin. Bazı binaların kendine ait küçük oyunları var."], en: ["Squirrels turn one sugar cube into a village. They produce, haul loads and open new workshops. You name them, put crews together and decide who works where. Some buildings have little games of their own."] },
       kunye: { tr: [["Tür", "Köy kurma oyunu"], ["Durum", "Geliştiriliyor"]], en: [["Type", "Village-building game"], ["Status", "In development"]] },
       kare: "te", kareNot: { tr: "Konsept filminden dört kare. Oyun içi görüntü değil.", en: "Four frames from the concept film. Not in-game footage." } } },
   { id: "atolye", ad: { tr: "Atölye", en: "Workshop" }, tur: { tr: "Yakında", en: "Coming soon" }, soz: { tr: "Kanal kaz. İkinci sinyali dinle. Handa takas yap.", en: "Dig a channel. Listen for a second signal. Trade at the inn." }, git: { tr: "Göz at", en: "Take a peek" },
@@ -37,8 +37,8 @@ var ISLER = [
   { id: "iletisim", ad: { tr: "İletişim", en: "Contact" }, tur: { tr: "Kumun üstünde gezin", en: "Move across the sand" }, soz: { tr: "Kumda iz bırak.", en: "Leave a mark in the sand." }, git: null }
 ];
 var METIN = {
-  tr: { yaz: "Bize yaz +", kaydir: "Kaydır ↓", geri: "Geri", duraklar: "Duraklar", iyaz: "Bize yaz", itakip: "Takip et", eposta: "e-posta adresi eklenecek", sosyal: "sosyal hesaplar eklenecek" },
-  en: { yaz: "Write to us +", kaydir: "Scroll ↓", geri: "Back", duraklar: "Stops", iyaz: "Write to us", itakip: "Follow", eposta: "e-mail address to be added", sosyal: "social accounts to be added" }
+  tr: { yaz: "Bize yaz +", kaydir: "Kaydır ↓", geri: "Geri", duraklar: "Duraklar", iyaz: "Bize yaz", itakip: "Takip et", gizlilik: "Gizlilik", eposta: "e-posta adresi eklenecek", sosyal: "sosyal hesaplar eklenecek" },
+  en: { yaz: "Write to us +", kaydir: "Scroll ↓", geri: "Back", duraklar: "Stops", iyaz: "Write to us", itakip: "Follow", gizlilik: "Privacy", eposta: "e-mail address to be added", sosyal: "social accounts to be added" }
 };
 
 /* İletişim: boş bırakılan alan sitede "eklenecek" notuyla görünür ve derleme uyarır. sosyal: [{ ad: "Instagram", url: "https://..." }] */
@@ -969,6 +969,7 @@ function yaz() {
   q(".b-tur").textContent = w.tur[d]; q(".b-ad").textContent = w.ad[d]; q(".b-soz").textContent = soz(S.j); dev.textContent = w.ad[d];
   q("#incele").hidden = !w.git; if (w.git) q("#incele").textContent = w.git[d];
   q(".b-iletisim").hidden = S.j !== SON; q(".i-yaz").textContent = M.iyaz; q(".i-takip").textContent = M.itakip; iletisimYaz(M);
+  var gz = q(".i-gizlilik a"); gz.textContent = M.gizlilik; gz.href = d === "tr" ? "privacy/#tr" : "privacy/";
   q(".h-yaz").textContent = M.yaz; q(".h-yaz").hidden = S.j === SON; q(".h-kaydir").textContent = M.kaydir; q(".h-kaydir").classList.toggle("git", S.j !== 0);
   q(".h-nav").setAttribute("aria-label", M.duraklar); q("#a-geri").textContent = M.geri;
   Array.prototype.forEach.call(document.querySelectorAll(".h-dizin li"), function (li, i) { li.className = i === S.j ? "et" : ""; li.querySelector("span").textContent = ISLER[i].ad[d]; li.querySelector("button").setAttribute("aria-current", i === S.j ? "true" : "false"); });
