@@ -42,7 +42,7 @@ var METIN = {
 };
 
 /* İletişim: boş bırakılan alan sitede "eklenecek" notuyla görünür ve derleme uyarır. sosyal: [{ ad: "Instagram", url: "https://..." }] */
-var ILETISIM = { eposta: "info@rakyar.com", sosyal: [] };
+var ILETISIM = { eposta: "info@rakyar.com", sosyal: [{ ad: "Instagram", url: "https://www.instagram.com/rakyarstudios/" }] };
 /* Kabuk ve açılış cümlesi kurucunun kararıyla sabit: gece kabuğu, İz cümlesi. */
 var AYAR = { kabuk: "gece", cumle: "a" };
 /* ================= Renkler: göğün üstü, ufuk, dev ad, kumun aydınlığı ve gölgesi, zerrenin aydınlığı ve gölgesi, vurgular ================= */
@@ -955,7 +955,7 @@ function iletisimYaz(M) {
   var e = q(".i-eposta"), s = q(".i-sosyal"), a;
   e.innerHTML = ""; s.innerHTML = ""; e.parentNode.hidden = !ILETISIM.eposta; s.parentNode.hidden = !ILETISIM.sosyal.length;
   if (ILETISIM.eposta) { a = document.createElement("a"); a.href = "mailto:" + ILETISIM.eposta; a.textContent = ILETISIM.eposta; e.className = "i-eposta"; e.appendChild(a); } else { e.className = "i-eposta eksik"; e.textContent = M.eposta; }
-  if (ILETISIM.sosyal.length) { s.className = "i-sosyal"; ILETISIM.sosyal.forEach(function (h, i) { a = document.createElement("a"); a.href = h.url; a.textContent = h.ad; a.rel = "noopener"; if (i) s.appendChild(document.createTextNode(" · ")); s.appendChild(a); }); } else { s.className = "i-sosyal eksik"; s.textContent = M.sosyal; }
+  if (ILETISIM.sosyal.length) { s.className = "i-sosyal"; ILETISIM.sosyal.forEach(function (h, i) { a = document.createElement("a"); a.href = h.url; a.textContent = h.ad; a.target = "_blank"; a.rel = "noopener"; if (i) s.appendChild(document.createTextNode(" · ")); s.appendChild(a); }); } else { s.className = "i-sosyal eksik"; s.textContent = M.sosyal; }
 }
 /* Dev ad: genişliğe ve göğün yüksekliğine sığar, tabanı ufka oturur. */
 function devOtur() {
